@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VocabEzy | Vocabulary Learning Assistant</title>
+    <meta
+      name="description"
+      content="VocabEzy helps readers scan large passages, highlight difficult vocabulary, and learn definitions, synonyms, antonyms, and examples."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero-card">
+        <p class="eyebrow">Simple Vocabulary Learning Tool</p>
+        <h1>VocabEzy</h1>
+        <p class="hero-text">
+          Paste a paragraph or article, scan it, and quickly learn difficult words with definitions,
+          synonyms, antonyms, examples, and pronunciation when available.
+        </p>
+      </header>
+
+      <main class="main-layout">
+        <section class="panel editor-panel">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Step 1</p>
+              <h2>Add Your Text</h2>
+            </div>
+            <div class="status-pill" id="statusPill">Ready to scan</div>
+          </div>
+
+          <label class="field-label" for="textInput">Paste your reading passage here</label>
+          <textarea
+            id="textInput"
+            class="text-input"
+            placeholder="Paste any English text here. VocabEzy will find difficult words and explain them in a results card below."
+            maxlength="120000"
+          ></textarea>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button class="primary-btn" id="scanBtn" type="button">Scan Text</button>
+              <button class="secondary-btn" id="clearBtn" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-box">
+              <span>Words</span>
+              <strong id="wordCount">0</strong>
+            </article>
+            <article class="stat-box">
+              <span>Reading time</span>
+              <strong id="readingTime">0 min</strong>
+            </article>
+            <article class="stat-box">
+              <span>Sentences</span>
+              <strong id="sentenceCount">0</strong>
+            </article>
+            <article class="stat-box">
+              <span>Difficult words</span>
+              <strong id="difficultCount">0</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Step 2</p>
+              <h2>Highlighted Text</h2>
+            </div>
+          </div>
+          <div class="text-preview" id="textPreview">
+            <div class="empty-state">
+              <h3>No text scanned yet</h3>
+              <p>Your text with highlighted difficult words will appear here after scanning.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel results-panel hidden" id="resultsPanel">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Step 3</p>
+              <h2>Vocabulary Results</h2>
+            </div>
+          </div>
+
+          <div class="search-box">
+            <input id="manualWordInput" type="text" placeholder="Search any word manually" />
+            <button class="primary-btn small" id="manualSearchBtn" type="button">Search</button>
+          </div>
+
+          <div class="cards-list" id="resultsContainer">
+            <div class="empty-state small">
+              <h3>No vocabulary cards yet</h3>
+              <p>Run a scan or search for a word to populate this section.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel bookmarks-panel">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Saved Words</p>
+              <h2>Bookmarks</h2>
+            </div>
+          </div>
+          <div class="cards-list" id="bookmarksContainer">
+            <div class="empty-state small">
+              <h3>No bookmarks saved</h3>
+              <p>Save useful words to build a personal revision list.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-card">
+          <div>
+            <p class="footer-title">VocabEzy</p>
+            <p class="footer-text">
+              A simple vocabulary learning assistant for reading, revision, and faster word discovery.
+            </p>
+          </div>
+          <p class="footer-credit">Made by Shagun with ❤️.</p>
+        </div>
+      </footer>
+    </div>
+
+    <template id="wordCardTemplate">
+      <article class="word-card">
+        <div class="word-card-header">
+          <div>
+            <h3 class="word-title"></h3>
+            <p class="word-meta"></p>
+          </div>
+          <button class="bookmark-btn" type="button"></button>
+        </div>
+
+        <div class="word-row">
+          <span class="label-chip">Definition</span>
+          <span class="definition-text"></span>
+        </div>
+
+        <div class="word-row">
+          <span class="label-chip">Synonyms</span>
+          <span class="synonyms-text"></span>
+        </div>
+
+        <div class="word-row">
+          <span class="label-chip">Antonyms</span>
+          <span class="antonyms-text"></span>
+        </div>
+
+        <div class="word-row">
+          <span class="label-chip">Example</span>
+          <p class="example-text"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
